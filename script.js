@@ -37,10 +37,6 @@ function createGrid() {
 
 // Setup event listeners
 function setupEventListeners() {
-  // Mode toggle buttons
-  document.getElementById('regularMode').addEventListener('click', () => setMode(false));
-  document.getElementById('notesMode').addEventListener('click', () => setMode(true));
-
   // Difficulty buttons
   document.querySelectorAll('.difficulty-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -53,6 +49,7 @@ function setupEventListeners() {
   document.getElementById('newGame').addEventListener('click', generateNewGame);
   document.getElementById('hintBtn').addEventListener('click', giveHint);
   document.getElementById('clearCell').addEventListener('click', clearSelectedCell);
+  document.getElementById('notesToggle').addEventListener('click', toggleNotesMode);
 
   // Theme controls
   document.getElementById('themeToggle').addEventListener('click', toggleTheme);
@@ -78,6 +75,13 @@ function setupEventListeners() {
 
   // Load saved preferences
   loadThemePreferences();
+}
+
+// Toggle notes mode
+function toggleNotesMode() {
+  gameState.isNotesMode = !gameState.isNotesMode;
+  const notesBtn = document.getElementById('notesToggle');
+  notesBtn.classList.toggle('active', gameState.isNotesMode);
 }
 
 // Toggle between light and dark mode

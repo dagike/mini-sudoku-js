@@ -12,15 +12,25 @@
   <div class="container">
     <header>
       <h1>Mini Sudoku</h1>
-      <p class="subtitle">6x6 Grid Challenge</p>
       <div id="timer" class="timer">00:00</div>
     </header>
 
     <div class="action-buttons">
       <button id="newGame" class="btn btn-primary">New Game</button>
       <button id="hintBtn" class="btn btn-hint">💡 Hint</button>
-      <button id="clearCell" class="btn btn-secondary">Clear Cell</button>
+      <button id="clearCell" class="btn btn-clear">Clear Cell</button>
+      <button id="notesToggle" class="btn btn-notes">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        Notes
+      </button>
     </div>
+
+    <div id="message" class="message"></div>
 
     <div id="sudokuGrid" class="sudoku-grid"></div>
 
@@ -63,34 +73,12 @@
         </div>
       </div>
 
-      <div class="mode-toggle">
-        <button id="regularMode" class="mode-btn active">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-          </svg>
-          Regular
-        </button>
-        <button id="notesMode" class="mode-btn">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-            <polyline points="10 9 9 9 8 9"></polyline>
-          </svg>
-          Notes
-        </button>
-      </div>
-
       <div class="difficulty-selector">
         <button id="easyBtn" class="difficulty-btn active" data-difficulty="easy">Easy</button>
         <button id="normalBtn" class="difficulty-btn" data-difficulty="normal">Normal</button>
         <button id="hardBtn" class="difficulty-btn" data-difficulty="hard">Hard</button>
       </div>
     </div>
-
-    <div id="message" class="message"></div>
   </div>
 
   <script src="script.js"></script>
